@@ -1,21 +1,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import { readFileSync } from 'node:fs';
+const data = JSON.parse(
+  readFileSync(new URL('../web/records.json', import.meta.url), 'utf8'),
+);
+
+import { group, search } from '../web/model.mjs';
+const rows = group(data);
+test('different names stay distinct across cities', () => {
+  const m = search(rows, 'Microsoft');
+  assert.equal(m.length, 2);
+  assert.equal(m[0][2025].amount, 4617988);
+  assert.equal(m[0][2025].page, 132);
+  assert.equal(m[1][2024].amount, 1336457);
+  assert.equal(m[1].delta, 1849198 - 1336457);
+  assert.ok(search(rows, 'TELUS').some((r) => r.delta === null));
+  for (const doc of data.documents) assert.ok(Math.abs(doc.delta) <= 25);
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
+test('a new entry works, absence is not zero and duplicates fail', () => {
+  const row = [0, 99, 'NEW TEST INC.', 44444];
+  const r = search(
+    group({ ...data, rows: [...data.rows, row] }),
+    'test new',
+  )[0];
+  assert.equal(r.delta, null);
+  assert.equal(search([r], '', '', 'gain').length, 0);
+  assert.throws(() => group({ ...data, rows: [row, row] }), /duplicate/);
 });
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });

@@ -1,0 +1,57 @@
+{
+  "edition": "2026-12-22",
+  "sources": [
+    {
+      "file": "BCsofi1.raw",
+      "url": "https://www.surrey.ca/sites/default/files/corporate-reports/CR_2026-R120.pdf",
+      "sha256": "1fff806ccbf3004846fdadabb38de8dd30b216aa9c20cc48090c03ce9c202e4b",
+      "city": "Surrey",
+      "year": 2025,
+      "count": 968,
+      "subtotal": 750941002,
+      "pages": [
+        118,
+        142
+      ]
+    },
+    {
+      "file": "sur24.raw",
+      "url": "https://www.surrey.ca/sites/default/files/media/documents/2024-surrey-statement-financial-information.pdf",
+      "sha256": "7cceacb859c73ea9780de307b8d624dd09c780e3287993f5fff581c5bc063fd3",
+      "city": "Surrey",
+      "year": 2024,
+      "count": 935,
+      "subtotal": 761956011,
+      "pages": [
+        115,
+        139
+      ]
+    },
+    {
+      "file": "burnsofi.raw",
+      "url": "https://www.burnaby.ca/sites/default/files/acquiadam/2026-06/2025-Statement-of-Financial-Information.pdf",
+      "sha256": "4d67a4632d7e7912cdef9d2485e088870165a8f4e23533eefc22d91a390c9e53",
+      "city": "Burnaby",
+      "year": 2025,
+      "count": 796,
+      "subtotal": 828943510,
+      "pages": [
+        71,
+        86
+      ]
+    },
+    {
+      "file": "burn24.raw",
+      "url": "https://www.burnaby.ca/sites/default/files/acquiadam/2025-06/2024-Statement-of-Financial-Information.pdf",
+      "sha256": "dfb82c4bbeccad2a35c08e50bdc1cef1fe1988a808fea383d61c47be667768af",
+      "city": "Burnaby",
+      "year": 2024,
+      "count": 831,
+      "subtotal": 671039177,
+      "pages": [
+        73,
+        88
+      ]
+    }
+  ]
+}

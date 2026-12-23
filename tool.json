@@ -1,16 +1,25 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "citycheques",
+  "title": "City Cheques",
+  "description": "See what Surrey and Burnaby paid suppliers in 2024 and 2025. Compare two years and jump to the exact PDF page.",
+  "category": "disclosures",
+  "tags": [
+    "municipal suppliers",
+    "BC",
+    "SOFI",
+    "Surrey",
+    "Burnaby",
+    "Microsoft",
+    "TELUS",
+    "payments"
+  ],
+  "icon": "history",
+  "url": "/citycheques/",
+  "source": "https://github.com/jsdyer/citycheques",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "City financial statements list payments to suppliers over $25,000. The index covers selected organizations."
   }
 }
