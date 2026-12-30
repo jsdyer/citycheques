@@ -96,6 +96,36 @@ def render_page(page, tool, asset_prefix):
     return add_search_metadata(page, tool, category="FinanceApplication")
 
 
+def opening_round(page_html, web):
+    """Embed just the two pairs for the quiz. The full archive loads separately."""
+    source = json.loads((web / "records.json").read_text(encoding="utf-8"))
+    sides = json.loads((web / "versus.json").read_text(encoding="utf-8"))
+    if len(sides) != 2 or len({s["city"] for s in sides}) != 2:
+        raise ValueError("Choose a supplier from each city")
+    cards = []
+    for side in sides:
+        if side["start"] not in (2024, 2025) or not side["label"].strip():
+            raise ValueError("Check the opening year and supplier label")
+        card = dict(side, years={})
+        for index, page, name, amount in source['rows']:
+            doc = source['documents'][index]
+            if doc['city'] != side['city'] or name != side['name']:
+                continue
+            year = doc['year']
+            if year in card["years"] or not doc["url"].startswith("https://") or not isinstance(amount, int):
+                raise ValueError("Check the annual supplier amounts and report links")
+            card["years"][year] = dict(amount=amount, page=page, url=f'{doc["url"]}#page={page}')
+        if set(card["years"]) != {2024, 2025}:
+            raise ValueError("Both annual supplier rows are required")
+        cards.append(card)
+    for index, card in enumerate(cards):
+        for key in ("city", "start", "label"):
+            tag = "{{DUEL_" + str(index) + "_" + key.upper() + "}}"
+            page_html = page_html.replace(tag, escape(str(card[key]), quote=True))
+    encoded = json.dumps(cards, ensure_ascii=False, separators=(",", ":"))
+    return page_html.replace("{{DUEL}}", escape(encoded, quote=True))
+
+
 def build(root=ROOT):
     tool = metadata(root)
     output = root / "dist"
@@ -109,6 +139,9 @@ def build(root=ROOT):
         shutil.copytree(web, stage)
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
+        if page.count("{{DUEL}}") != 1:
+            raise ValueError("Missing comparison placeholder")
+        page = opening_round(page, web)
         common = read_common_pages(root)
         links = ' · '.join(f'<a href="./{entry["slug"]}/">{escape(entry["title"])}</a>' for entry in common)
         marker = "<!-- common-use-links -->"

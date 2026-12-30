@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 136">
+  <defs>
+    <linearGradient id="s" x2="0" y2="1"><stop stop-color="#5bbbc8"/><stop offset="1" stop-color="#fcf3b9"/></linearGradient>
+    <pattern id="a" width="13" height="9" patternUnits="userSpaceOnUse"><path fill="#f2dd99" d="M2 1h7v5H2z"/></pattern>
+    <g id="fir"><path fill="#0a4150" d="M0 0l-7 17h4l-8 15h6l-9 17H14L5 32h6L3 17h4Z"/></g>
+  </defs>
+  <path fill="url(#s)" d="M0 0h300v136H0z"/>
+  <circle cx="71" cy="45" r="32" fill="#ffdf75"/>
+  <path d="M13 40q6-11 20-9 13-23 31-5 18-4 24 9h23v5zm179-17q10-12 25-7 7-15 19-10 9 1 13 9 10-2 14 8z" fill="#fff5d4"/>
+  <path fill="#669da9" d="M0 87l16-7 42-31 17 10 20-13 27 20 24-19 35 20 32-27 45 21 23-12 19 7v53H0Z"/>
+  <path fill="#fff8e6" d="m29 71 29-22 17 10 20-13 18 14-14-5-4 6-5-5-13 11-17-11-9 9 2-6ZM187 62l26-22 26 12-19-2-6 6-5-6Z"/>
+  <path fill="#318583" d="M0 84q36-24 96-10t83 5q44-24 121-15v52H0Z"/>
+  <path fill="#284b69" d="M117 96V37l38-12v70h11V63h33v38z"/>
+  <path fill="url(#a)" d="M121 90V42l29-9v57zm51-22h23v28h-23z"/>
+  <path fill="#f17859" d="M222 28l37-11v89h-37z"/><path fill="#be4942" d="M259 17l15 14v78h-15z"/>
+  <path fill="#87443d" d="M221 42h33v5h-33zm0 11h33v5h-33zm0 11h33v5h-33zm0 11h33v5h-33z"/>
+  <path fill="#103848" d="M0 94h300v8H0zm46 6h12v35H46zm118 0h12v35h-12zm94 0h12v35h-12z"/>
+  <path fill="#faefcf" d="M39 77h151l22 16H39Z"/>
+  <path fill="#114755" d="M43 80h141v8H43Zm147 0h4l13 9h-17Z"/>
+  <path stroke="#fff4c8" stroke-width="3" d="M58 79v10m14 0V79m20 0v10m12 0V79m13 0v10m30 0V79m12 0v10m13 0V79"/>
+  <path d="M40 91h149" stroke="#e05738" stroke-width="3"/>
+  <path fill="#3298aa" d="M0 111h300v25H0Z"/>
+  <path stroke="#96dbce" stroke-width="3" d="M52 119h87m12 4h39m16-6h18m-96 14h46"/>
+  <path fill="#135459" d="M0 100q42-1 66 16l41 7-71 13H0Zm300-7q-31 4-41 17l-46 15-38 11h125Z"/>
+  <use href="#fir" transform="translate(17 48) scale(1.6)"/><use href="#fir" x="38" y="72"/>
+  <use href="#fir" x="255" y="88"/><use href="#fir" transform="translate(286 52) scale(1.7)"/>
+  <path fill="none" stroke="#194359" stroke-width="2.5" stroke-linecap="round" d="M97 18q7-2 10 5 3-8 10-8m-5-5q4-1 7 4 2-5 8-6"/>
+</svg>

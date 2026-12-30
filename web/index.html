@@ -9,15 +9,99 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css">
 <link rel="preload" href="./display.woff2" as="font" type="font/woff2" crossorigin>
-<script type="module" src="./app.mjs"></script>
+<link rel="stylesheet" href="./versus.css">
+<link rel="modulepreload" href="./ui.mjs">
+<link rel="modulepreload" href="./model.mjs">
+<link rel="modulepreload" href="./versus.mjs">
+<link rel="modulepreload" href="./versus-model.mjs">
+<script type="module" src="./app.mjs?v=duel"></script>
 {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to tool</a>
+<section id="tie" hidden aria-labelledby="tie-title" data-round="{{DUEL}}">
+  <script>
+    if (new URLSearchParams(location.hash.slice(1)).get('tie') === 'suppliers')
+      document.getElementById('tie').hidden = false;
+  </script>
+  <div class="tie-stage">
+    <div class="tie-head">
+      <span>City Cheques · BC</span><a href="#main" id="tie-search">Find a supplier ↓</a>
+    </div>
+    <div class="tie-board">
+      <div class="tie-prompts">
+        <h2 id="tie-title" tabindex="-1">Which supplier got more?</h2>
+        <p id="tie-result" role="status">Pick the larger payment or call a tie.</p>
+      </div>
+      <div id="tie-slips">
+        <div class="tie-slip">
+          <div class="tie-art"></div>
+          <p class="tie-city">{{DUEL_0_CITY}}</p>
+          <span class="tie-date">{{DUEL_0_START}}</span>
+          <select aria-label="{{DUEL_0_CITY}} years" hidden>
+            <option>2024</option><option>2025</option><option value="both">2024 + 2025</option>
+          </select>
+          <span class="tie-to">Paid to</span>
+          <h3>{{DUEL_0_LABEL}}</h3>
+          <strong class="tie-value">?</strong>
+          <div class="tie-lines" hidden></div>
+        </div>
+        <div class="tie-slip">
+          <div class="tie-art"></div>
+          <p class="tie-city">{{DUEL_1_CITY}}</p>
+          <span class="tie-date">{{DUEL_1_START}}</span>
+          <select aria-label="{{DUEL_1_CITY}} years" hidden>
+            <option>2024</option><option>2025</option><option value="both">2024 + 2025</option>
+          </select>
+          <span class="tie-to">Paid to</span>
+          <h3>{{DUEL_1_LABEL}}</h3>
+          <strong class="tie-value">?</strong>
+          <div class="tie-lines" hidden></div>
+        </div>
+      </div>
+      <div class="tie-controls">
+        <div id="tie-picks" role="group" aria-label="Which supplier got more?">
+          <button type="button">{{DUEL_0_LABEL}}</button>
+          <button type="button">{{DUEL_1_LABEL}}</button>
+          <button type="button">A tie</button>
+        </div>
+        <script>
+          // Accept a guess even before the module graph finishes loading.
+          for (const [i, pick] of [...document.getElementById('tie-picks').children].entries()) {
+            pick.onclick = () => {
+              document.getElementById('tie').dataset.early = i;
+              for (const other of pick.parentNode.children) other.toggleAttribute('data-picked', pick === other);
+            };
+          }
+        </script>
+        <div id="tie-controls" hidden>
+          <button id="tie-next" type="button">2 years vs 1 →</button>
+          <button id="tie-retry" type="button">Replay</button>
+        </div>
+        <div class="tie-sub">
+          <button type="button" id="tie-copy">Copy challenge</button>
+          <a id="tie-browse" href="#tie-matches" hidden>More ties ↓</a>
+        </div>
+      </div>
+    </div>
+    <p class="tie-limit">Annual totals over $25,000 CAD. No item details.</p>
+  </div>
+  <details id="tie-matches" hidden>
+    <summary id="tie-more"></summary>
+    <p id="tie-hint"></p>
+    <div class="tie-picker">
+      <button id="tie-prev" type="button" aria-label="Previous matching amount">←</button>
+      <select id="tie-picker" aria-label="Amount reported in both cities"></select>
+      <button id="tie-forward" type="button" aria-label="Next matching amount">→</button>
+    </div>
+    <div id="tie-rows" aria-live="polite"></div>
+  </details>
+</section>
 <header><nav class="wrap"><a href="https://coolcode.ca/"><svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#073b58"/><path fill="#ffdd82" d="m5 17 19-10 19 10v4H5zM7 36h34v5H7z"/><path stroke="#fff" stroke-width="5" d="M12 24v9m12-9v9m12-9v9"/></svg>CoolCode.ca</a><a href="#method" id="how">Sources &amp; method ↓</a></nav>
 
 <div class="wrap hero"><div class="kicker">Metro Vancouver &nbsp; / &nbsp; 2024 + 2025</div>
-<h1>{{TITLE}}</h1><p class="intro">Who got paid by Surrey and Burnaby? Look up a supplier, compare the two years and open the page where the city listed the payment.</p>{{COMMITMENTS}}</div>
+<h1>{{TITLE}}</h1><p class="intro">Look up supplier payments from {{DUEL_0_CITY}} and {{DUEL_1_CITY}} and check the original reports.</p>{{COMMITMENTS}}
+<a id="tie-open" href="#tie=suppliers&amp;view=play">Play {{DUEL_0_LABEL}} vs {{DUEL_1_LABEL}} →</a></div>
 <svg class="art" aria-hidden="true" viewBox="0 0 580 255">
 <defs><pattern id="win" patternUnits="userSpaceOnUse" width="12" height="14"><path fill="#c4ece9" d="M2 2h5v8H2z"/></pattern>
 <g id="fir"><path fill="#0b675c" d="M0 0l-13 28h7l-11 20h12v12H5V48h12L6 28h7z"/></g>

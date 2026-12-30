@@ -23,6 +23,21 @@ class BuildTests(unittest.TestCase):
         tool.update(changes)
         (self.root / "tool.json").write_text(json.dumps(tool))
 
+    def test_round_uses_escaped_configured_labels_and_requires_all_four_rows(self):
+        file = self.root / "web/versus.json"
+        duel = json.loads(file.read_text())
+        duel[0]["label"] = "<img src=invalid>"
+        file.write_text(json.dumps(duel))
+        build(self.root)
+        page = (self.root / "dist/index.html").read_text()
+        self.assertNotIn("<img src=invalid>", page)
+        self.assertIn("&lt;img src=invalid&gt;", page)
+        self.assertIn("#page=132", page)
+        duel[1]["name"] = "MISSING SUPPLIER"
+        file.write_text(json.dumps(duel))
+        with self.assertRaisesRegex(ValueError, "Both annual"):
+            build(self.root)
+
     def test_build_is_scoped_to_web_and_escapes_metadata(self):
         (self.root / "private.txt").write_text("must not publish")
         self.edit(title='<img src=x onerror="bad()">')

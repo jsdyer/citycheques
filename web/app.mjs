@@ -11,8 +11,11 @@ import {
   start,
 } from './ui.mjs';
 import { group, search } from './model.mjs';
+import { startDuel, loadMatches } from './versus.mjs';
+startDuel();
 const presets = await fetch('./presets.json').then((r) => r.json());
 start((data) => {
+  loadMatches(data);
   const all = group(data),
     cities = [...new Set(all.map((r) => r.city))],
     p = params();
@@ -49,16 +52,19 @@ start((data) => {
     limit += 20;
     draw();
   };
+  // The supplier table can be reached by scrolling below a challenge.
+  // Its own copy button should always capture the current search.
+  $('share').addEventListener('click', () => draw());
   share($('share'));
   function redraw() {
     limit = 12;
     draw();
   }
-  function draw() {
+  function draw(initial = false) {
     const q = $('find').value,
       sort = $('order').value,
       results = search(all, q, city, sort);
-    route({ city, q, sort });
+    if (!initial || $('tie').hidden) route({ city, q, sort });
     [...$('cities').children].forEach((b, i) =>
       b.setAttribute('aria-pressed', i ? city === cities[i - 1] : !city),
     );
@@ -182,5 +188,12 @@ start((data) => {
     );
     $('documents').append(item);
   }
-  draw();
+  $('tie-search').onclick = e => {
+    e.preventDefault();
+    $('tie').hidden = true;
+    draw();
+    $('find').focus({ preventScroll: true });
+    $('main').scrollIntoView({ block: 'start' });
+  };
+  draw(true);
 });

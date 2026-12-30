@@ -1,7 +1,7 @@
 {
   "id": "citycheques",
   "title": "City Cheques",
-  "description": "See what Surrey and Burnaby paid suppliers in 2024 and 2025. Compare two years and jump to the exact PDF page.",
+  "description": "Guess who got more, Michelin or Costco. Search 2024 and 2025 supplier payments from Surrey and Burnaby and open the source PDFs.",
   "category": "disclosures",
   "tags": [
     "municipal suppliers",
@@ -11,7 +11,10 @@
     "Burnaby",
     "Microsoft",
     "TELUS",
-    "payments"
+    "payments",
+    "Michelin",
+    "Costco",
+    "quiz"
   ],
   "icon": "history",
   "url": "/citycheques/",

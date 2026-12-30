@@ -2,11 +2,19 @@
 
 [City Cheques on CoolCode](https://coolcode.ca/citycheques/) · [Sources and method](https://coolcode.ca/citycheques/#method)
 
-See what Surrey and Burnaby paid suppliers in 2024 and 2025. Compare two years and jump to the exact PDF page.
+[Play Michelin vs Costco](https://coolcode.ca/citycheques/#tie=suppliers&view=play) or look up what Surrey and Burnaby paid suppliers in 2024 and 2025.
 
 <!-- coolcode:guide -->
-Search Microsoft to see two differently named payees. Open a bar to check the printed amount on the PDF page. A missing year can mean a different name, a payment below the threshold or a line outside this index.
+Guess which supplier got more, then change the years or explore matching totals across the two cities. Tap a supplier to check the PDF. In the full search, a missing year can mean a different name, a payment below the threshold or a line outside this index.
 <!-- /coolcode:guide -->
+
+## Check the comparison
+
+[Reveal the totals](https://coolcode.ca/citycheques/#tie=suppliers&view=answer) to open the original PDFs. Surrey reported $69,507 for Michelin in 2025 (page 132). Burnaby reported $69,507 for Costco in 2024 (page 77). These are annual supplier totals in Canadian dollars. The schedules give no item breakdown.
+
+[Compare two years with one](https://coolcode.ca/citycheques/#tie=suppliers&view=answer&left=both&right=2025). Surrey also paid Michelin $66,197 in 2024 (page 128), bringing its two-year total to $135,704. Burnaby paid Costco $135,961 in 2025 alone (page 75), a difference of $257.
+
+Explore ties counts each distinct printed amount found in both cities once, even if several names or years match. This snapshot has 23 such amounts. The match list shows every corresponding row in the selection. Equal dollar figures alone tell us nothing about the goods or services supplied.
 
 ## What the records mean
 
@@ -19,6 +27,8 @@ The footer shows the date the inputs were checked. This is a reviewed snapshot. 
 Search and selection run locally. The tool uses no cookies or browser storage. The link you copy includes the selected record or comparison, so check the URL before sharing it. The shared CoolCode counter identifies the tool. Following a source link opens the publisher’s site. Fonts are self-hosted with their licences in web/. Use relative paths for assets and keep the final navigation pass in scripts/build.py after generating all pages.
 
 ## Expand or customize
+
+For the opening comparison, edit the two entries in [web/versus.json](web/versus.json). Use each exact printed name and city, a short display label and a starting year. Keep Surrey on the left and Burnaby on the right to match the illustrations. The build requires exactly one row per year for each chosen supplier. It embeds those four rows so play works while the index loads. If replacing the example, review the follow-up years in web/versus.mjs, artwork, wording, tests and hub links.
 
 1. Edit [web/presets.json](web/presets.json). Append any supplier search as a JSON string. The first entry opens by default. Visitors can use the complete index.
 2. A preset change needs no network refresh. For a source change, download the official files, check their layout and coverage, calculate each digest with `sha256sum` and edit the URL, file name and digest in sources.json. Advance edition to the actual review date. Install Poppler’s pdftotext for collection. Add the PDF page range, year, city, line count and printed subtotal to each source entry. Recheck the fields and validation in scripts/collect.py for a new edition.
